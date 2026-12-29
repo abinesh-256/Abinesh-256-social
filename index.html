@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ABINESH.B - Personal Portfolio, Coding and Technology">
+<title>ABINESH.B | Code. Create. Innovate.</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f5ff;
+  color: #202044;
+  line-height: 1.7;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #172b8c, #743bd6, #a64be8);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+  animation: slideDown 1s ease;
+}
+
+header h1 {
+  font-size: 44px;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 18px;
+}
+
+.profile-photo {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid white;
+  margin-bottom: 20px;
+  transition: transform 0.5s ease;
+}
+
+.profile-photo:hover {
+  transform: scale(1.08) rotate(3deg);
+}
+
+/* BUTTONS */
+.button,
+.resume-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 25px;
+  background: white;
+  color: #5636bb;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  background: #eee5ff;
+  transform: translateY(-4px);
+}
+
+.mode-button {
+  display: block;
+  margin: 15px auto;
+  padding: 11px 22px;
+  background: #5636bb;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.mode-button:hover {
+  background: #a855f7;
+  transform: scale(1.05);
+}
+
+/* NAVIGATION */
+nav {
+  background: white;
+  padding: 17px 10px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 3px 12px #00000012;
+  transition: background 0.4s;
+}
+
+nav a {
+  display: inline-block;
+  color: #4930a8;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 5px 10px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  color: #a855f7;
+  transform: scale(1.1);
+}
+
+/* SECTIONS */
+section {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 35px 25px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #22222212;
+  animation: fadeIn 1s ease-in-out;
+  transition: background 0.4s, color 0.4s;
+}
+
+section h2 {
+  color: #5636bb;
+  margin-bottom: 15px;
+}
+
+.welcome {
+  text-align: center;
+}
+
+/* PHOTO GALLERY */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.photo-gallery img {
+  width: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.photo-gallery img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 20px #5636bb30;
+}
+
+/* POSTS */
+.post-intro {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.post-card,
+.info-card {
+  background: linear-gradient(135deg, #f4f0ff, #f0f5ff);
+  border-left: 5px solid #743bd6;
+  padding: 22px;
+  border-radius: 12px;
+  margin-top: 18px;
+  transition: all 0.4s ease;
+}
+
+.post-card:hover,
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #5636bb30;
+}
+
+.post-card h3,
+.info-card h3 {
+  color: #4930a8;
+  margin-bottom: 8px;
+}
+
+.post-card small {
+  display: block;
+  margin-top: 12px;
+  color: #666;
+}
+
+/* SOCIAL LINKS */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.social-links a {
+  display: inline-block;
+  background: #5636bb;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  background: #a855f7;
+  transform: translateY(-3px);
+}
+
+/* RESUME */
+.resume-button {
+  background: #5636bb;
+  color: white;
+}
+
+.resume-button:hover {
+  background: #a855f7;
+  transform: translateY(-3px);
+}
+
+/* FOOTER */
+footer {
+  background: #172b8c;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+}
+
+/* DARK MODE */
+body.dark-mode {
+  background: #111827;
+  color: #f9fafb;
+}
+
+body.dark-mode nav {
+  background: #1f2937;
+}
+
+body.dark-mode nav a {
+  color: #c4b5fd;
+}
+
+body.dark-mode section {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+body.dark-mode section h2 {
+  color: #c4b5fd;
+}
+
+body.dark-mode .post-card,
+body.dark-mode .info-card {
+  background: #273449;
+  border-left-color: #a855f7;
+}
+
+body.dark-mode .post-card h3,
+body.dark-mode .info-card h3 {
+  color: #c4b5fd;
+}
+
+body.dark-mode .post-intro,
+body.dark-mode .post-card small {
+  color: #d1d5db;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE DESIGN */
+@media (max-width: 600px) {
+  header {
+    padding: 55px 15px;
+  }
+
+  header h1 {
+    font-size: 32px;
+  }
+
+  header p {
+    font-size: 16px;
+  }
+
+  nav a {
+    margin: 5px;
+    font-size: 14px;
+  }
+
+  section {
+    margin: 18px 12px;
+    padding: 25px 18px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header id="home">
+  <img
+    class="profile-photo"
+    src="file_0000000007c0820b8e91d3280b02d12a.jpg"
+    alt="ABINESH Profile Photo">
+
+  <h1>ABINESH.B</h1>
+  <p>Code. Create. Innovate.</p>
+  <p>Exploring Technology | Learning Coding | Building Ideas</p>
+
+  <a class="button" href="#about">Explore My Website</a>
+</header>
+
+<!-- DARK / LIGHT MODE -->
+<button class="mode-button" id="modeToggle" type="button">
+  🌙 Dark Mode
+</button>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="#profile">My Profile</a>
+  <a href="#photos">My Photos</a>
+  <a href="#posts">My Posts</a>
+  <a href="#education">Education</a>
+  <a href="#certificates">Certificates</a>
+  <a href="#resume">Resume</a>
+  <a href="#about">About Me</a>
+  <a href="#social">Social Links</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- WELCOME -->
+<section class="welcome">
+  <h2>Welcome to My Digital World!</h2>
+  <p>
+    A space for creativity, technology, coding and continuous learning.
+    Every idea is a new opportunity to build something meaningful.
+  </p>
+</section>
+
+<!-- PROFILE -->
+<section id="profile">
+  <h2>My Profile</h2>
+  <p><strong>Name:</strong> Abinesh B</p>
+  <p><strong>Interest:</strong> Coding, Technology and Cybersecurity</p>
+  <p><strong>Personal Motto:</strong> Learn Today. Build Tomorrow.</p>
+</section>
+
+<!-- PHOTOS -->
+<section id="photos">
+  <h2>My Photos</h2>
+  <div class="photo-gallery">
+    <img
+      src="Screenshot_20261112_192315_Photos.jpg"
+      alt="My Photo">
+  </div>
+</section>
+
+<!-- POSTS -->
+<section id="posts">
+  <h2>My Posts &amp; Tech Updates</h2>
+  <p class="post-intro">
+    Ideas, Innovation, Technology and My Coding Journey.
+  </p>
+
+  <div class="post-card">
+    <h3>💻 Beyond the Code</h3>
+    <p>
+      Coding is more than writing lines of code.
+      It is about solving problems, building ideas
+      and creating meaningful digital experiences.
+    </p>
+    <small>ABINESH.B | Developer Mindset</small>
+  </div>
+
+  <div class="post-card">
+    <h3>🚀 My Journey into Technology</h3>
+    <p>
+      Every expert was once a beginner.
+      I am learning, experimenting and improving
+      my skills one project at a time.
+      My goal is to turn creative ideas into real experiences.
+    </p>
+    <small>ABINESH.B | Learning &amp; Innovation</small>
+  </div>
+
+  <div class="post-card">
+    <h3>🔐 Think Like a Security Researcher</h3>
+    <p>
+      Cybersecurity is about understanding technology,
+      protecting digital information and building a safer internet.
+      I believe ethical learning and responsible innovation matter.
+    </p>
+    <small>ABINESH.B | Ethical Technology</small>
+  </div>
+
+  <div class="post-card">
+    <h3>⚡ Dream. Design. Develop.</h3>
+    <p>
+      I don't just want to use technology.
+      I want to understand it, explore it and create
+      something that inspires others.
+      The journey has just begun.
+    </p>
+    <small>ABINESH.B | Future Goals</small>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2>🎓 My Education</h2>
+
+  <div class="info-card">
+    <h3>Higher Secondary Education</h3>
+    <p>Class 12</p>
+    <p>Subjects: Physics, Chemistry, Biology, Computer Science</p>
+    <p>School: Add Your School Name</p>
+    <p>Year: 2027</p>
+  </div>
+
+  <div class="info-card">
+    <h3>My Future Goals</h3>
+    <p>
+      Interested in Technology, Science and Research.
+      My goal is to learn new skills and build useful projects.
+    </p>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <h2>🏆 My Certificates</h2>
+
+  <div class="info-card">
+    <h3>Certificate 1</h3>
+    <p>Add your certificate name and details here.</p>
+  </div>
+
+  <div class="info-card">
+    <h3>Certificate 2</h3>
+    <p>Add your achievements here.</p>
+  </div>
+
+  <p>More certificates will be added soon.</p>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <h2>📄 My Resume</h2>
+  <p>My resume is available here.</p>
+
+  <a class="resume-button" href="resume.pdf" download>
+    Download My Resume
+  </a>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+
+  <p>
+    Hello! I am Abinesh B. Welcome to my personal website.
+    I am interested in coding, technology and learning new things.
+  </p>
+
+  <p>
+    I believe in creativity, consistency and continuous improvement.
+    My goal is to develop useful projects and grow my technical skills.
+  </p>
+</section>
+
+<!-- SOCIAL LINKS -->
+<section id="social">
+  <h2>🌐 Connect With Me</h2>
+  <p>Follow my learning and technology journey.</p>
+
+  <div class="social-links">
+    <a href="https://github.com/abinesh-256"
+       target="_blank" rel="noopener">
+      GitHub
+    </a>
+
+    <a href="https://www.linkedin.com/"
+       target="_blank" rel="noopener">
+      LinkedIn
+    </a>
+
+    <a href="https://www.instagram.com/"
+       target="_blank" rel="noopener">
+      Instagram
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Thank you for visiting my website!</p>
+  <p>More contact information will be added later.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 ABINESH.B | Code. Create. Innovate.</p>
+</footer>
+
+<!-- DARK / LIGHT MODE SCRIPT -->
+<script>
+const modeToggle = document.getElementById("modeToggle");
+
+modeToggle.addEventListener("click", function () {
+  document.body.classList.toggle("dark-mode");
+
+  if (document.body.classList.contains("dark-mode")) {
+    modeToggle.textContent = "☀️ Light Mode";
+  } else {
+    modeToggle.textContent = "🌙 Dark Mode";
+  }
+});
+</script>
+
+</body>
+  
+
+<!-- ABINESH.B SOCIAL FEATURES -->
+<style>
+#social-features {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#eaf2ff,#f3eaff);
+  color: #172554;
+  text-align: center;
+  font-family: Arial,sans-serif;
+}
+#social-features button {
+  margin: 6px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #5636bb;
+  color: white;
+  cursor: pointer;
+}
+#social-features textarea {
+  width: 95%;
+  min-height: 65px;
+  padding: 10px;
+  border-radius: 10px;
+}
+#comment-list { text-align: left; }
+.comment {
+  background: white;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+</style>
+
+<section id="social-features">
+  <h2>💙 Connect With ABINESH</h2>
+
+  <button id="likeBtn">❤️ Like</button>
+  <button id="followBtn">＋ Follow</button>
+  <button id="shareBtn">🔗 Share Website</button>
+
+  <h3>😊 Reactions</h3>
+  <button data-reaction="👍">👍</button>
+  <button data-reaction="❤️">❤️</button>
+  <button data-reaction="😂">😂</button>
+  <button data-reaction="🔥">🔥</button>
+  <p id="reactionResult">Choose a reaction!</p>
+
+  <h3>💬 Comments</h3>
+  <textarea id="commentInput" maxlength="250"
+    placeholder="Write a comment..."></textarea>
+  <br>
+  <button id="commentBtn">Post Comment</button>
+  <div id="comment-list"></div>
+
+  <h3>👁️ Visitor Count</h3>
+  <p>Visits on this browser: <strong id="visitCount">0</strong></p>
+</section>
+
+<script>
+(function () {
+  const key = name => "abinesh_" + name;
+  const read = name => localStorage.getItem(key(name));
+  const save = (name, value) =>
+    localStorage.setItem(key(name), value);
+
+  // Browser visit count
+  let visits = Number(read("visits") || 0) + 1;
+  save("visits", visits);
+  document.getElementById("visitCount").textContent = visits;
+
+  // Like
+  let liked = read("liked") === "yes";
+  let likes = Number(read("likes") || 0);
+  const likeBtn = document.getElementById("likeBtn");
+
+  function showLike() {
+    likeBtn.textContent =
+      (liked ? "💖 Liked " : "❤️ Like ") + likes;
+  }
+  showLike();
+
+  likeBtn.addEventListener("click", () => {
+    liked = !liked;
+    likes = Math.max(0, likes + (liked ? 1 : -1));
+    save("liked", liked ? "yes" : "no");
+    save("likes", likes);
+    showLike();
+  });
+
+  // Follow
+  let followed = read("followed") === "yes";
+  const followBtn = document.getElementById("followBtn");
+
+  function showFollow() {
+    followBtn.textContent = followed ? "✓ Following" : "＋ Follow";
+  }
+  showFollow();
+
+  followBtn.addEventListener("click", () => {
+    followed = !followed;
+    save("followed", followed ? "yes" : "no");
+    showFollow();
+  });
+
+  // Share
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "ABINESH.B Website",
+          text: "Visit my website!",
+          url: location.href
+        });
+      } else {
+        await navigator.clipboard.writeText(location.href);
+        alert("Website link copied!");
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        alert("Please copy the website link from your browser.");
+      }
+    }
+  });
+
+  // Reactions
+  document.querySelectorAll("[data-reaction]").forEach(button => {
+    button.addEventListener("click", () => {
+      const emoji = button.dataset.reaction;
+      const reactions = JSON.parse(read("reactions") || "{}");
+      reactions[emoji] = (reactions[emoji] || 0) + 1;
+      save("reactions", JSON.stringify(reactions));
+
+      document.getElementById("reactionResult").textContent =
+        Object.entries(reactions)
+          .map(([name, count]) => name + " " + count)
+          .join(" | ");
+    });
+  });
+
+  // Comments
+  let comments = JSON.parse(read("comments") || "[]");
+  const list = document.getElementById("comment-list");
+
+  function showComments() {
+    list.replaceChildren();
+    comments.forEach(comment => {
+      const div = document.createElement("div");
+      div.className = "comment";
+      div.textContent = comment;
+      list.appendChild(div);
+    });
+  }
+  showComments();
+
+  document.getElementById("commentBtn").addEventListener("click", () => {
+    const input = document.getElementById("commentInput");
+    const value = input.value.trim();
+
+    if (!value) {
+      alert("Write a comment first!");
+      return;
+    }
+
+    comments.push(value);
+    save("comments", JSON.stringify(comments));
+    input.value = "";
+    showComments();
+  });
+})();
+</script>
+
+
+
+
+
+</html>
+
